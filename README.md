@@ -1,4 +1,4 @@
-# 🏨 Hotel Cancellation Risk Manager
+# Hotel Cancellation Risk Manager
 
 Predicts, **at the moment a booking is made**, how likely it is to be cancelled, so a hotel can send a reminder, ask for confirmation or offer a better deal.
 **Decision support only – the hotel manager makes the final decision.**
