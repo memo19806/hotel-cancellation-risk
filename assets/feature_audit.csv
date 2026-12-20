@@ -1,0 +1,27 @@
+column(s),decision,reason
+is_canceled,TARGET,"0 = stay happened, 1 = cancelled"
+hotel,INPUT,Known when booking
+lead_time,INPUT,Days between booking date and arrival – known at booking
+arrival_date_month,INPUT,Seasonality
+arrival_date_year,EXCLUDED – time split only,A year value cannot generalise to the future; used only to build the time-based split
+arrival_date_week_number,EXCLUDED,"Redundant with month, adds noise"
+arrival_date_day_of_month,EXCLUDED,"Redundant with month, adds noise"
+stays_in_weekend_nights,INPUT,Booked length of stay
+stays_in_week_nights,INPUT,Booked length of stay
+adults / children / babies,INPUT,Party size on the booking
+meal,INPUT,Meal plan booked
+country,EXCLUDED – fairness,Nationality: using it would make decisions depend on where a guest is from (ablation in §4.4: +0.03 AUC)
+market_segment / distribution_channel,INPUT,How the booking was made
+is_repeated_guest / previous_cancellations / previous_bookings_not_canceled,INPUT,Guest history – known before this booking
+reserved_room_type,INPUT,Room the guest asked for
+assigned_room_type,LEAKAGE – dropped,"Assigned by the front desk near check-in, after the booking exists"
+booking_changes,LEAKAGE – dropped,Counts amendments made AFTER the booking was created
+days_in_waiting_list,EXCLUDED,Only known once the booking is confirmed
+deposit_type,INPUT,Policy attached to the booking
+agent / company,EXCLUDED – identifiers,ID codes (333 agents; company 94 % missing). Identifiers do not generalise and are personal/business identifiers
+customer_type,INPUT,Contract / Group / Transient / Transient-Party
+adr,INPUT (caveat),"Average daily rate: rate quoted at booking. Stored as the average over the stay, so small post-booking changes are possible"
+required_car_parking_spaces,LEAKAGE – dropped,"Found during EDA/XAI: 0 of 7,416 bookings with a parking space were EVER cancelled (vs 39 % otherwise). Real guests do not behave like that – the field is filled in only for guests who showed up, i.e. it is an outcome in disguise"
+total_of_special_requests,INPUT (caveat),"Usually stated in the booking form, but can be added later (cancelled bookings have far fewer requests); ablation in §4.4 shows its weight"
+reservation_status,LEAKAGE – dropped,Canceled / Check-Out / No-Show IS the answer (perfectly equals the target)
+reservation_status_date,LEAKAGE – dropped,Date of the final status = date of the cancellation

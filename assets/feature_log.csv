@@ -1,0 +1,17 @@
+feature,action,definition,why
+total_nights,created,"weekend + week nights, capped",Length of stay is the quantity that drives revenue at risk
+total_guests,created,adults + children + babies,Party size in one number
+has_kids,created,children + babies > 0,Families behave differently
+adr_per_guest,created,adr / total_guests,Price sensitivity per person
+total_price,created,adr × total_nights,Money at stake
+log_lead_time,created,log(1 + lead_time),lead_time is right-skewed (skew 1.4)
+prev_cancel_ratio,created,previous_cancellations / (previous_cancellations + previous_bookings_not_canceled),Past behaviour as a rate
+"adr, lead_time, total_nights",modified,winsorised at train percentiles,Outliers (§2.5)
+meal,modified,'Undefined' merged into 'SC',Same meaning
+reserved_room_type,modified,"L, P merged into 'Other'",< 20 rows each
+children,modified,missing → 0,4 rows
+"assigned_room_type, booking_changes, days_in_waiting_list",removed,—,Not known at booking time (leakage)
+"reservation_status, reservation_status_date",removed,—,Contain the answer (leakage)
+required_car_parking_spaces,removed,—,Never 'cancelled' when > 0 → outcome in disguise (leakage)
+"country, agent, company",removed,—,Fairness / identifiers (see audit)
+arrival_date_year/week/day,removed,—,Used only to build the time split

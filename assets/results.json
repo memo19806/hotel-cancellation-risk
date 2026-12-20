@@ -1,0 +1,604 @@
+{
+ "raw_shape": [
+  119390,
+  32
+ ],
+ "raw_cancel_rate": 0.37041628277075134,
+ "missing": {
+  "children": 4,
+  "country": 488,
+  "agent": 16340,
+  "company": 112593
+ },
+ "dup_rows": 31994,
+ "dup_cancel_rate": 0.583866550479273,
+ "nondup_cancel_rate": 0.26220258756705583,
+ "rows_after_clean": 118548,
+ "removal_log": [
+  {
+   "rule": "no guests (adults+children+babies = 0)",
+   "rows_removed": 180
+  },
+  {
+   "rule": "zero-night stay",
+   "rows_removed": 645
+  },
+  {
+   "rule": "negative ADR",
+   "rows_removed": 1
+  },
+  {
+   "rule": "implausible ADR >= 1000",
+   "rows_removed": 1
+  },
+  {
+   "rule": "implausible party size (adults>10, babies>3 or children>5)",
+   "rows_removed": 15
+  }
+ ],
+ "dev_rows": 78039,
+ "test_rows": 40509,
+ "dev_cancel": 0.3643306551852279,
+ "test_cancel": 0.38830877089041943,
+ "caps": {
+  "adr": 254.0,
+  "total_nights": 14.0,
+  "lead_time": 542.0
+ },
+ "vif_max": 1.26,
+ "findings": [
+  "F1 \u2013 Lead time is the strongest numeric signal: bookings made 0-7 days ahead cancel 10 % of the time, bookings 181-365 days ahead 58 % and 366+ days 78 %. \u2192 keep lead_time and add log_lead_time (skewed); risk: guests booking very early are most uncertain.",
+  "F2 \u2013 'Non Refund' deposits are cancelled 99.2 % of the time versus 27 % for 'No Deposit' \u2013 the opposite of what a refund policy implies. \u2192 dataset artefact; the model will rely on it heavily, so explanations must be read with this caveat and the app shows a warning.",
+  "F3 \u2013 Customers with special requests are loyal: 47 % cancel with 0 requests vs 19 % with 3 requests (guests who invest effort in the booking rarely cancel). \u2192 strong, cheap feature but borderline for 'known at booking time' (requests can be added later), flagged in the audit.",
+  "F4 \u2013 Segment matters: Groups cancel 62 % and Online TA 34 %, but Direct bookings only 15 % and Corporate 16 %. City Hotel cancels 42 % vs Resort Hotel 27 %.",
+  "F5 \u2013 Repeat guests are far more reliable (22 % cancel vs 37 % for first-time guests).",
+  "F6 \u2013 Rates drift over time (monthly cancellation rate ranges 21-46 %), which is why a time-based split is the honest evaluation."
+ ],
+ "fe_comparison": [
+  {
+   "model": "Logistic Regression",
+   "engineered features": false,
+   "CV ROC-AUC": 0.8026,
+   "CV SD": 0.0107
+  },
+  {
+   "model": "Logistic Regression",
+   "engineered features": true,
+   "CV ROC-AUC": 0.8209,
+   "CV SD": 0.0112
+  },
+  {
+   "model": "XGBoost (default-ish)",
+   "engineered features": false,
+   "CV ROC-AUC": 0.8176,
+   "CV SD": 0.0167
+  },
+  {
+   "model": "XGBoost (default-ish)",
+   "engineered features": true,
+   "CV ROC-AUC": 0.8144,
+   "CV SD": 0.0211
+  }
+ ],
+ "ablation": [
+  {
+   "index": "FINAL: strict booking-time features",
+   "CV ROC-AUC": 0.824,
+   "\u0394 vs final": 0.0
+  },
+  {
+   "index": "AI plan list (+ assigned_room_type + booking_changes + parking)  \u2190 LEAKAGE",
+   "CV ROC-AUC": 0.8646,
+   "\u0394 vs final": 0.0406
+  },
+  {
+   "index": "  + required_car_parking_spaces only",
+   "CV ROC-AUC": 0.8426,
+   "\u0394 vs final": 0.0186
+  },
+  {
+   "index": "  + assigned_room_type only",
+   "CV ROC-AUC": 0.8477,
+   "\u0394 vs final": 0.0237
+  },
+  {
+   "index": "  + booking_changes only",
+   "CV ROC-AUC": 0.8315,
+   "\u0394 vs final": 0.0075
+  },
+  {
+   "index": "\u2013 total_of_special_requests",
+   "CV ROC-AUC": 0.7905,
+   "\u0394 vs final": -0.0335
+  },
+  {
+   "index": "\u2013 deposit_type",
+   "CV ROC-AUC": 0.7926,
+   "\u0394 vs final": -0.0314
+  },
+  {
+   "index": "\u2013 adr",
+   "CV ROC-AUC": 0.8203,
+   "\u0394 vs final": -0.0037
+  },
+  {
+   "index": "+ country (not used: fairness)",
+   "CV ROC-AUC": 0.8616,
+   "\u0394 vs final": 0.0376
+  },
+  {
+   "index": "+ country + agent ID (not used: fairness/ID)",
+   "CV ROC-AUC": 0.8786,
+   "\u0394 vs final": 0.0546
+  }
+ ],
+ "imbalance": [
+  {
+   "class_weight": "None",
+   "CV ROC-AUC": 0.8209,
+   "CV F1 @0.5": 0.6046
+  },
+  {
+   "class_weight": "balanced",
+   "CV ROC-AUC": 0.8197,
+   "CV F1 @0.5": 0.6557
+  }
+ ],
+ "dedup_sensitivity": [
+  {
+   "data": "keep duplicates (used)",
+   "rows": 78039,
+   "model": "Logistic Regression",
+   "CV ROC-AUC": 0.8209
+  },
+  {
+   "data": "keep duplicates (used)",
+   "rows": 78039,
+   "model": "XGBoost",
+   "CV ROC-AUC": 0.8144
+  },
+  {
+   "data": "drop duplicates (sensitivity)",
+   "rows": 51886,
+   "model": "Logistic Regression",
+   "CV ROC-AUC": 0.7638
+  },
+  {
+   "data": "drop duplicates (sensitivity)",
+   "rows": 51886,
+   "model": "XGBoost",
+   "CV ROC-AUC": 0.7575
+  }
+ ],
+ "baseline": [
+  {
+   "model": "Logistic Regression",
+   "CV ROC-AUC": 0.8209,
+   "CV SD": 0.0112,
+   "CV PR-AUC": 0.7879,
+   "CV F1@0.5": 0.6046,
+   "CV log-loss": 0.4646,
+   "fit s (full dev)": 0.9068,
+   "complexity": "66 coefficients"
+  },
+  {
+   "model": "Random Forest",
+   "CV ROC-AUC": 0.8121,
+   "CV SD": 0.0211,
+   "CV PR-AUC": 0.7779,
+   "CV F1@0.5": 0.6121,
+   "CV log-loss": 0.473,
+   "fit s (full dev)": 15.8218,
+   "complexity": "200 trees, 4,507,994 nodes"
+  },
+  {
+   "model": "XGBoost",
+   "CV ROC-AUC": 0.8065,
+   "CV SD": 0.0186,
+   "CV PR-AUC": 0.7757,
+   "CV F1@0.5": 0.6317,
+   "CV log-loss": 0.5049,
+   "fit s (full dev)": 1.1381,
+   "complexity": "100 trees, 8,330 nodes"
+  }
+ ],
+ "tuned": [
+  {
+   "model": "Logistic Regression",
+   "tuned CV ROC-AUC": 0.8272787232946237,
+   "tuned CV SD": 0.012490324560606803,
+   "tuned CV PR-AUC": 0.7956606920133069,
+   "tuned CV F1@0.5": 0.6113665238483976,
+   "tuned CV log-loss": 0.4574291491327002,
+   "search s": 9.839008808135986,
+   "complexity": "66 coefficients",
+   "best params": {
+    "C": 0.01
+   }
+  },
+  {
+   "model": "Random Forest",
+   "tuned CV ROC-AUC": 0.8311273842103306,
+   "tuned CV SD": 0.007847199387750324,
+   "tuned CV PR-AUC": 0.8006912161159647,
+   "tuned CV F1@0.5": 0.5382892815637887,
+   "tuned CV log-loss": 0.4565846570740797,
+   "search s": 120.39174509048462,
+   "complexity": "200 trees, 51,682 nodes",
+   "best params": {
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "max_depth": 8
+   }
+  },
+  {
+   "model": "XGBoost",
+   "tuned CV ROC-AUC": 0.8303202175588082,
+   "tuned CV SD": 0.008260247871642312,
+   "tuned CV PR-AUC": 0.7992770596798209,
+   "tuned CV F1@0.5": 0.6305640844875828,
+   "tuned CV log-loss": 0.44375570863485336,
+   "search s": 86.71042251586914,
+   "complexity": "200 trees, 2,602 nodes",
+   "best params": {
+    "subsample": 0.85,
+    "reg_lambda": 10,
+    "n_estimators": 200,
+    "min_child_weight": 10,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.6
+   }
+  }
+ ],
+ "selected": "XGBoost",
+ "cmp": [
+  {
+   "model": "Logistic Regression",
+   "CV ROC-AUC": 0.8209,
+   "CV log-loss": 0.4646,
+   "tuned CV ROC-AUC": 0.8273,
+   "tuned CV log-loss": 0.4574,
+   "tuned CV PR-AUC": 0.7957,
+   "tuned CV F1@0.5": 0.6114,
+   "complexity": "66 coefficients",
+   "best params": {
+    "C": 0.01
+   },
+   "gain": 0.0064
+  },
+  {
+   "model": "Random Forest",
+   "CV ROC-AUC": 0.8121,
+   "CV log-loss": 0.473,
+   "tuned CV ROC-AUC": 0.8311,
+   "tuned CV log-loss": 0.4566,
+   "tuned CV PR-AUC": 0.8007,
+   "tuned CV F1@0.5": 0.5383,
+   "complexity": "200 trees, 51,682 nodes",
+   "best params": {
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "max_depth": 8
+   },
+   "gain": 0.019
+  },
+  {
+   "model": "XGBoost",
+   "CV ROC-AUC": 0.8065,
+   "CV log-loss": 0.5049,
+   "tuned CV ROC-AUC": 0.8303,
+   "tuned CV log-loss": 0.4438,
+   "tuned CV PR-AUC": 0.7993,
+   "tuned CV F1@0.5": 0.6306,
+   "complexity": "200 trees, 2,602 nodes",
+   "best params": {
+    "subsample": 0.85,
+    "reg_lambda": 10,
+    "n_estimators": 200,
+    "min_child_weight": 10,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.6
+   },
+   "gain": 0.0238
+  }
+ ],
+ "S1": [
+  0.8303202175588082,
+  true
+ ],
+ "S2": [
+  0.003041494264184541,
+  true
+ ],
+ "thresholds": {
+  "f1": 0.35273277759552,
+  "low": 0.14696161448955536,
+  "high": 0.35273277759552
+ },
+ "test_all": [
+  {
+   "model": "Logistic Regression",
+   "Accuracy": 0.7599,
+   "Precision": 0.7944,
+   "Recall": 0.515,
+   "F1": 0.6249,
+   "ROC-AUC": 0.8135,
+   "PR-AUC": 0.7801,
+   "Brier": 0.1636,
+   "Log-loss": 0.4919
+  },
+  {
+   "model": "Random Forest",
+   "Accuracy": 0.7451,
+   "Precision": 0.8827,
+   "Recall": 0.3961,
+   "F1": 0.5468,
+   "ROC-AUC": 0.827,
+   "PR-AUC": 0.7903,
+   "Brier": 0.1659,
+   "Log-loss": 0.4944
+  },
+  {
+   "model": "XGBoost",
+   "Accuracy": 0.7579,
+   "Precision": 0.7731,
+   "Recall": 0.5331,
+   "F1": 0.631,
+   "ROC-AUC": 0.8211,
+   "PR-AUC": 0.7801,
+   "Brier": 0.1638,
+   "Log-loss": 0.4848
+  }
+ ],
+ "test_selected": {
+  "Accuracy": 0.7545,
+  "Precision": 0.7458,
+  "Recall": 0.5579,
+  "F1": 0.6383,
+  "ROC-AUC": 0.8211,
+  "PR-AUC": 0.7801,
+  "Brier": 0.1638,
+  "Log-loss": 0.4848
+ },
+ "S3": [
+  0.8210675377328591,
+  true
+ ],
+ "S4": [
+  0.6383241808197258,
+  false
+ ],
+ "confusion": {
+  "tn": 21788,
+  "fp": 2991,
+  "fn": 6954,
+  "tp": 8776
+ },
+ "tiers": [
+  {
+   "tier": "Low",
+   "bookings": 9735,
+   "share_%": 24.0,
+   "actual cancel rate_%": 8.2
+  },
+  {
+   "tier": "Medium",
+   "bookings": 19007,
+   "share_%": 46.9,
+   "actual cancel rate_%": 32.4
+  },
+  {
+   "tier": "High",
+   "bookings": 11767,
+   "share_%": 29.0,
+   "actual cancel rate_%": 74.6
+  }
+ ],
+ "S6": [
+  9.097560975609756,
+  true
+ ],
+ "error_seg": [
+  {
+   "value": "City Hotel",
+   "segment": "hotel",
+   "n": 27396.0,
+   "cancel_rate": 0.426,
+   "error_rate": 0.248,
+   "missed_%": 37.561,
+   "false_alarm_%": 15.376
+  },
+  {
+   "value": "Resort Hotel",
+   "segment": "hotel",
+   "n": 13113.0,
+   "cancel_rate": 0.309,
+   "error_rate": 0.24,
+   "missed_%": 63.36,
+   "false_alarm_%": 6.336
+  },
+  {
+   "value": "No Deposit",
+   "segment": "deposit_type",
+   "n": 36356.0,
+   "cancel_rate": 0.319,
+   "error_rate": 0.273,
+   "missed_%": 59.883,
+   "false_alarm_%": 12.047
+  },
+  {
+   "value": "Non Refund",
+   "segment": "deposit_type",
+   "n": 4126.0,
+   "cancel_rate": 0.998,
+   "error_rate": 0.002,
+   "missed_%": 0.0,
+   "false_alarm_%": 87.5
+  },
+  {
+   "value": "Corporate",
+   "segment": "market_segment",
+   "n": 1551.0,
+   "cancel_rate": 0.256,
+   "error_rate": 0.137,
+   "missed_%": 51.889,
+   "false_alarm_%": 0.607
+  },
+  {
+   "value": "Direct",
+   "segment": "market_segment",
+   "n": 4583.0,
+   "cancel_rate": 0.156,
+   "error_rate": 0.158,
+   "missed_%": 93.566,
+   "false_alarm_%": 1.448
+  },
+  {
+   "value": "Groups",
+   "segment": "market_segment",
+   "n": 5836.0,
+   "cancel_rate": 0.583,
+   "error_rate": 0.109,
+   "missed_%": 18.471,
+   "false_alarm_%": 0.328
+  },
+  {
+   "value": "Offline TA/TO",
+   "segment": "market_segment",
+   "n": 5646.0,
+   "cancel_rate": 0.339,
+   "error_rate": 0.135,
+   "missed_%": 39.885,
+   "false_alarm_%": 0.027
+  },
+  {
+   "value": "Online TA",
+   "segment": "market_segment",
+   "n": 22581.0,
+   "cancel_rate": 0.41,
+   "error_rate": 0.335,
+   "missed_%": 50.124,
+   "false_alarm_%": 21.894
+  },
+  {
+   "value": "Contract",
+   "segment": "customer_type",
+   "n": 660.0,
+   "cancel_rate": 0.117,
+   "error_rate": 0.117,
+   "missed_%": 100.0,
+   "false_alarm_%": 0.0
+  },
+  {
+   "value": "Transient",
+   "segment": "customer_type",
+   "n": 33650.0,
+   "cancel_rate": 0.434,
+   "error_rate": 0.256,
+   "missed_%": 40.215,
+   "false_alarm_%": 14.364
+  },
+  {
+   "value": "Transient-Party",
+   "segment": "customer_type",
+   "n": 5982.0,
+   "cancel_rate": 0.172,
+   "error_rate": 0.208,
+   "missed_%": 96.019,
+   "false_alarm_%": 5.109
+  },
+  {
+   "value": "0-7",
+   "segment": "lead_bucket",
+   "n": 5706.0,
+   "cancel_rate": 0.087,
+   "error_rate": 0.087,
+   "missed_%": 91.984,
+   "false_alarm_%": 0.73
+  },
+  {
+   "value": "8-30",
+   "segment": "lead_bucket",
+   "n": 6336.0,
+   "cancel_rate": 0.306,
+   "error_rate": 0.285,
+   "missed_%": 59.33,
+   "false_alarm_%": 14.832
+  },
+  {
+   "value": "31-90",
+   "segment": "lead_bucket",
+   "n": 9387.0,
+   "cancel_rate": 0.424,
+   "error_rate": 0.274,
+   "missed_%": 41.487,
+   "false_alarm_%": 17.003
+  },
+  {
+   "value": "91-180",
+   "segment": "lead_bucket",
+   "n": 10686.0,
+   "cancel_rate": 0.466,
+   "error_rate": 0.265,
+   "missed_%": 36.885,
+   "false_alarm_%": 17.359
+  },
+  {
+   "value": "181-365",
+   "segment": "lead_bucket",
+   "n": 7031.0,
+   "cancel_rate": 0.509,
+   "error_rate": 0.3,
+   "missed_%": 47.99,
+   "false_alarm_%": 11.308
+  },
+  {
+   "value": "366+",
+   "segment": "lead_bucket",
+   "n": 1363.0,
+   "cancel_rate": 0.546,
+   "error_rate": 0.101,
+   "missed_%": 18.145,
+   "false_alarm_%": 0.323
+  }
+ ],
+ "reliability": {
+  "raw score": {
+   "Brier": 0.1638,
+   "Log-loss": 0.4848,
+   "ECE": 0.0393
+  },
+  "isotonic-calibrated": {
+   "Brier": 0.17,
+   "Log-loss": 0.4999,
+   "ECE": 0.0664
+  }
+ },
+ "use_probability": false,
+ "shap_top": {
+  "deposit_type": 0.8468999862670898,
+  "total_of_special_requests": 0.5432000160217285,
+  "market_segment": 0.46480000019073486,
+  "lead_time": 0.30720001459121704,
+  "customer_type": 0.16110000014305115,
+  "prev_cancel_ratio": 0.11550000309944153,
+  "adr": 0.10989999771118164,
+  "log_lead_time": 0.07959999889135361,
+  "hotel": 0.055399999022483826,
+  "previous_bookings_not_canceled": 0.04659999907016754
+ },
+ "perm_top": {
+  "deposit_type": 0.1064,
+  "lead_time": 0.059,
+  "market_segment": 0.0562,
+  "total_of_special_requests": 0.0532,
+  "customer_type": 0.0175,
+  "previous_bookings_not_canceled": 0.0084,
+  "adr": 0.0043,
+  "previous_cancellations": 0.004,
+  "stays_in_week_nights": 0.0017,
+  "meal": 0.0015
+ }
+}

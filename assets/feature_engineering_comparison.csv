@@ -1,0 +1,5 @@
+model,engineered features,CV ROC-AUC,CV SD
+Logistic Regression,False,0.8026,0.0107
+Logistic Regression,True,0.8209,0.0112
+XGBoost (default-ish),False,0.8176,0.0167
+XGBoost (default-ish),True,0.8144,0.0211

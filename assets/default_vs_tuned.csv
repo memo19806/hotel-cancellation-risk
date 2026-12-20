@@ -1,0 +1,4 @@
+model,CV ROC-AUC,CV log-loss,tuned CV ROC-AUC,tuned CV log-loss,tuned CV PR-AUC,tuned CV F1@0.5,complexity,best params,gain
+Logistic Regression,0.8209,0.4646,0.8273,0.4574,0.7957,0.6114,66 coefficients,{'C': 0.01},0.0064
+Random Forest,0.8121,0.473,0.8311,0.4566,0.8007,0.5383,"200 trees, 51,682 nodes","{'min_samples_leaf': 1, 'max_features': 'sqrt', 'max_depth': 8}",0.019
+XGBoost,0.8065,0.5049,0.8303,0.4438,0.7993,0.6306,"200 trees, 2,602 nodes","{'subsample': 0.85, 'reg_lambda': 10, 'n_estimators': 200, 'min_child_weight': 10, 'max_depth': 3, 'learning_rate': 0.05, 'colsample_bytree': 0.6}",0.0238

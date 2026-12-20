@@ -1,0 +1,11 @@
+,CV ROC-AUC,Δ vs final
+FINAL: strict booking-time features,0.824,0.0
+AI plan list (+ assigned_room_type + booking_changes + parking)  ← LEAKAGE,0.8646,0.0406
+  + required_car_parking_spaces only,0.8426,0.0186
+  + assigned_room_type only,0.8477,0.0237
+  + booking_changes only,0.8315,0.0075
+– total_of_special_requests,0.7905,-0.0335
+– deposit_type,0.7926,-0.0314
+– adr,0.8203,-0.0037
++ country (not used: fairness),0.8616,0.0376
++ country + agent ID (not used: fairness/ID),0.8786,0.0546

@@ -1,0 +1,6 @@
+# Extra packages needed only to re-run the notebook
+-r requirements.txt
+seaborn==0.13.2
+statsmodels==0.15.0
+jupyter
+nbformat
