@@ -1,4 +1,4 @@
 model,CV ROC-AUC,CV SD,CV PR-AUC,CV F1@0.5,CV log-loss,fit s (full dev),complexity
-Logistic Regression,0.8209,0.0112,0.7879,0.6046,0.4646,0.9068,66 coefficients
-Random Forest,0.8121,0.0211,0.7779,0.6121,0.473,15.8218,"200 trees, 4,507,994 nodes"
-XGBoost,0.8065,0.0186,0.7757,0.6317,0.5049,1.1381,"100 trees, 8,330 nodes"
+Logistic Regression,0.8209,0.0112,0.7879,0.6046,0.4646,2.5128,66 coefficients
+Random Forest,0.8121,0.0211,0.7779,0.6121,0.473,46.6716,"200 trees, 4,507,994 nodes"
+XGBoost,0.8065,0.0186,0.7757,0.6317,0.5049,3.1519,"100 trees, 8,330 nodes"

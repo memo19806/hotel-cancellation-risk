@@ -178,7 +178,7 @@
    "CV PR-AUC": 0.7879,
    "CV F1@0.5": 0.6046,
    "CV log-loss": 0.4646,
-   "fit s (full dev)": 0.9068,
+   "fit s (full dev)": 2.5128,
    "complexity": "66 coefficients"
   },
   {
@@ -188,7 +188,7 @@
    "CV PR-AUC": 0.7779,
    "CV F1@0.5": 0.6121,
    "CV log-loss": 0.473,
-   "fit s (full dev)": 15.8218,
+   "fit s (full dev)": 46.6716,
    "complexity": "200 trees, 4,507,994 nodes"
   },
   {
@@ -198,7 +198,7 @@
    "CV PR-AUC": 0.7757,
    "CV F1@0.5": 0.6317,
    "CV log-loss": 0.5049,
-   "fit s (full dev)": 1.1381,
+   "fit s (full dev)": 3.1519,
    "complexity": "100 trees, 8,330 nodes"
   }
  ],
@@ -209,8 +209,8 @@
    "tuned CV SD": 0.012490324560606803,
    "tuned CV PR-AUC": 0.7956606920133069,
    "tuned CV F1@0.5": 0.6113665238483976,
-   "tuned CV log-loss": 0.4574291491327002,
-   "search s": 9.839008808135986,
+   "tuned CV log-loss": 0.4574291491326967,
+   "search s": 97.31913495063782,
    "complexity": "66 coefficients",
    "best params": {
     "C": 0.01
@@ -223,7 +223,7 @@
    "tuned CV PR-AUC": 0.8006912161159647,
    "tuned CV F1@0.5": 0.5382892815637887,
    "tuned CV log-loss": 0.4565846570740797,
-   "search s": 120.39174509048462,
+   "search s": 803.2581787109375,
    "complexity": "200 trees, 51,682 nodes",
    "best params": {
     "min_samples_leaf": 1,
@@ -233,13 +233,13 @@
   },
   {
    "model": "XGBoost",
-   "tuned CV ROC-AUC": 0.8303202175588082,
-   "tuned CV SD": 0.008260247871642312,
-   "tuned CV PR-AUC": 0.7992770596798209,
-   "tuned CV F1@0.5": 0.6305640844875828,
-   "tuned CV log-loss": 0.44375570863485336,
-   "search s": 86.71042251586914,
-   "complexity": "200 trees, 2,602 nodes",
+   "tuned CV ROC-AUC": 0.8293159892032416,
+   "tuned CV SD": 0.008095025619856092,
+   "tuned CV PR-AUC": 0.7989725131824332,
+   "tuned CV F1@0.5": 0.6229594439907826,
+   "tuned CV log-loss": 0.4449167549610138,
+   "search s": 245.0725166797638,
+   "complexity": "200 trees, 2,620 nodes",
    "best params": {
     "subsample": 0.85,
     "reg_lambda": 10,
@@ -287,11 +287,11 @@
    "model": "XGBoost",
    "CV ROC-AUC": 0.8065,
    "CV log-loss": 0.5049,
-   "tuned CV ROC-AUC": 0.8303,
-   "tuned CV log-loss": 0.4438,
-   "tuned CV PR-AUC": 0.7993,
-   "tuned CV F1@0.5": 0.6306,
-   "complexity": "200 trees, 2,602 nodes",
+   "tuned CV ROC-AUC": 0.8293,
+   "tuned CV log-loss": 0.4449,
+   "tuned CV PR-AUC": 0.799,
+   "tuned CV F1@0.5": 0.623,
+   "complexity": "200 trees, 2,620 nodes",
    "best params": {
     "subsample": 0.85,
     "reg_lambda": 10,
@@ -301,21 +301,21 @@
     "learning_rate": 0.05,
     "colsample_bytree": 0.6
    },
-   "gain": 0.0238
+   "gain": 0.0228
   }
  ],
  "S1": [
-  0.8303202175588082,
+  0.8293159892032416,
   true
  ],
  "S2": [
-  0.003041494264184541,
+  0.002037265908617858,
   true
  ],
  "thresholds": {
-  "f1": 0.35273277759552,
-  "low": 0.14696161448955536,
-  "high": 0.35273277759552
+  "f1": 0.34448277950286865,
+  "low": 0.14664103090763092,
+  "high": 0.34448277950286865
  },
  "test_all": [
   {
@@ -342,62 +342,62 @@
   },
   {
    "model": "XGBoost",
-   "Accuracy": 0.7579,
-   "Precision": 0.7731,
-   "Recall": 0.5331,
-   "F1": 0.631,
-   "ROC-AUC": 0.8211,
-   "PR-AUC": 0.7801,
-   "Brier": 0.1638,
-   "Log-loss": 0.4848
+   "Accuracy": 0.7584,
+   "Precision": 0.7742,
+   "Recall": 0.5335,
+   "F1": 0.6317,
+   "ROC-AUC": 0.822,
+   "PR-AUC": 0.7816,
+   "Brier": 0.1632,
+   "Log-loss": 0.4837
   }
  ],
  "test_selected": {
-  "Accuracy": 0.7545,
-  "Precision": 0.7458,
-  "Recall": 0.5579,
-  "F1": 0.6383,
-  "ROC-AUC": 0.8211,
-  "PR-AUC": 0.7801,
-  "Brier": 0.1638,
-  "Log-loss": 0.4848
+  "Accuracy": 0.7554,
+  "Precision": 0.7393,
+  "Recall": 0.5719,
+  "F1": 0.6449,
+  "ROC-AUC": 0.822,
+  "PR-AUC": 0.7816,
+  "Brier": 0.1632,
+  "Log-loss": 0.4837
  },
  "S3": [
-  0.8210675377328591,
+  0.8220303682903979,
   true
  ],
  "S4": [
-  0.6383241808197258,
+  0.6448976665830316,
   false
  ],
  "confusion": {
-  "tn": 21788,
-  "fp": 2991,
-  "fn": 6954,
-  "tp": 8776
+  "tn": 21606,
+  "fp": 3173,
+  "fn": 6734,
+  "tp": 8996
  },
  "tiers": [
   {
    "tier": "Low",
-   "bookings": 9735,
-   "share_%": 24.0,
-   "actual cancel rate_%": 8.2
+   "bookings": 9881,
+   "share_%": 24.4,
+   "actual cancel rate_%": 8.4
   },
   {
    "tier": "Medium",
-   "bookings": 19007,
-   "share_%": 46.9,
-   "actual cancel rate_%": 32.4
+   "bookings": 18459,
+   "share_%": 45.6,
+   "actual cancel rate_%": 32.0
   },
   {
    "tier": "High",
-   "bookings": 11767,
-   "share_%": 29.0,
-   "actual cancel rate_%": 74.6
+   "bookings": 12169,
+   "share_%": 30.0,
+   "actual cancel rate_%": 73.9
   }
  ],
  "S6": [
-  9.097560975609756,
+  8.797619047619047,
   true
  ],
  "error_seg": [
@@ -407,26 +407,26 @@
    "n": 27396.0,
    "cancel_rate": 0.426,
    "error_rate": 0.248,
-   "missed_%": 37.561,
-   "false_alarm_%": 15.376
+   "missed_%": 36.739,
+   "false_alarm_%": 15.955
   },
   {
    "value": "Resort Hotel",
    "segment": "hotel",
    "n": 13113.0,
    "cancel_rate": 0.309,
-   "error_rate": 0.24,
-   "missed_%": 63.36,
-   "false_alarm_%": 6.336
+   "error_rate": 0.237,
+   "missed_%": 60.301,
+   "false_alarm_%": 7.34
   },
   {
    "value": "No Deposit",
    "segment": "deposit_type",
    "n": 36356.0,
    "cancel_rate": 0.319,
-   "error_rate": 0.273,
-   "missed_%": 59.883,
-   "false_alarm_%": 12.047
+   "error_rate": 0.272,
+   "missed_%": 58.001,
+   "false_alarm_%": 12.782
   },
   {
    "value": "Non Refund",
@@ -442,18 +442,18 @@
    "segment": "market_segment",
    "n": 1551.0,
    "cancel_rate": 0.256,
-   "error_rate": 0.137,
-   "missed_%": 51.889,
-   "false_alarm_%": 0.607
+   "error_rate": 0.135,
+   "missed_%": 52.141,
+   "false_alarm_%": 0.173
   },
   {
    "value": "Direct",
    "segment": "market_segment",
    "n": 4583.0,
    "cancel_rate": 0.156,
-   "error_rate": 0.158,
-   "missed_%": 93.566,
-   "false_alarm_%": 1.448
+   "error_rate": 0.164,
+   "missed_%": 93.147,
+   "false_alarm_%": 2.223
   },
   {
    "value": "Groups",
@@ -461,7 +461,7 @@
    "n": 5836.0,
    "cancel_rate": 0.583,
    "error_rate": 0.109,
-   "missed_%": 18.471,
+   "missed_%": 18.5,
    "false_alarm_%": 0.328
   },
   {
@@ -478,9 +478,9 @@
    "segment": "market_segment",
    "n": 22581.0,
    "cancel_rate": 0.41,
-   "error_rate": 0.335,
-   "missed_%": 50.124,
-   "false_alarm_%": 21.894
+   "error_rate": 0.332,
+   "missed_%": 47.757,
+   "false_alarm_%": 23.049
   },
   {
    "value": "Contract",
@@ -496,18 +496,18 @@
    "segment": "customer_type",
    "n": 33650.0,
    "cancel_rate": 0.434,
-   "error_rate": 0.256,
-   "missed_%": 40.215,
-   "false_alarm_%": 14.364
+   "error_rate": 0.255,
+   "missed_%": 38.702,
+   "false_alarm_%": 15.33
   },
   {
    "value": "Transient-Party",
    "segment": "customer_type",
    "n": 5982.0,
    "cancel_rate": 0.172,
-   "error_rate": 0.208,
-   "missed_%": 96.019,
-   "false_alarm_%": 5.109
+   "error_rate": 0.207,
+   "missed_%": 96.117,
+   "false_alarm_%": 5.069
   },
   {
    "value": "0-7",
@@ -515,90 +515,90 @@
    "n": 5706.0,
    "cancel_rate": 0.087,
    "error_rate": 0.087,
-   "missed_%": 91.984,
-   "false_alarm_%": 0.73
+   "missed_%": 91.784,
+   "false_alarm_%": 0.768
   },
   {
    "value": "8-30",
    "segment": "lead_bucket",
    "n": 6336.0,
    "cancel_rate": 0.306,
-   "error_rate": 0.285,
+   "error_rate": 0.286,
    "missed_%": 59.33,
-   "false_alarm_%": 14.832
+   "false_alarm_%": 15.105
   },
   {
    "value": "31-90",
    "segment": "lead_bucket",
    "n": 9387.0,
    "cancel_rate": 0.424,
-   "error_rate": 0.274,
-   "missed_%": 41.487,
-   "false_alarm_%": 17.003
+   "error_rate": 0.275,
+   "missed_%": 41.411,
+   "false_alarm_%": 17.262
   },
   {
    "value": "91-180",
    "segment": "lead_bucket",
    "n": 10686.0,
    "cancel_rate": 0.466,
-   "error_rate": 0.265,
-   "missed_%": 36.885,
-   "false_alarm_%": 17.359
+   "error_rate": 0.264,
+   "missed_%": 36.785,
+   "false_alarm_%": 17.412
   },
   {
    "value": "181-365",
    "segment": "lead_bucket",
    "n": 7031.0,
    "cancel_rate": 0.509,
-   "error_rate": 0.3,
-   "missed_%": 47.99,
-   "false_alarm_%": 11.308
+   "error_rate": 0.292,
+   "missed_%": 42.155,
+   "false_alarm_%": 15.686
   },
   {
    "value": "366+",
    "segment": "lead_bucket",
    "n": 1363.0,
    "cancel_rate": 0.546,
-   "error_rate": 0.101,
-   "missed_%": 18.145,
+   "error_rate": 0.099,
+   "missed_%": 17.876,
    "false_alarm_%": 0.323
   }
  ],
  "reliability": {
   "raw score": {
-   "Brier": 0.1638,
-   "Log-loss": 0.4848,
-   "ECE": 0.0393
+   "Brier": 0.1632,
+   "Log-loss": 0.4837,
+   "ECE": 0.039
   },
   "isotonic-calibrated": {
-   "Brier": 0.17,
-   "Log-loss": 0.4999,
-   "ECE": 0.0664
+   "Brier": 0.1676,
+   "Log-loss": 0.4936,
+   "ECE": 0.0583
   }
  },
  "use_probability": false,
  "shap_top": {
-  "deposit_type": 0.8468999862670898,
-  "total_of_special_requests": 0.5432000160217285,
-  "market_segment": 0.46480000019073486,
-  "lead_time": 0.30720001459121704,
-  "customer_type": 0.16110000014305115,
-  "prev_cancel_ratio": 0.11550000309944153,
-  "adr": 0.10989999771118164,
-  "log_lead_time": 0.07959999889135361,
-  "hotel": 0.055399999022483826,
-  "previous_bookings_not_canceled": 0.04659999907016754
+  "deposit_type": 0.850600004196167,
+  "total_of_special_requests": 0.5378999710083008,
+  "market_segment": 0.4584999978542328,
+  "lead_time": 0.29280000925064087,
+  "customer_type": 0.1655000001192093,
+  "prev_cancel_ratio": 0.11909999698400497,
+  "adr": 0.10849999636411667,
+  "log_lead_time": 0.10130000114440918,
+  "hotel": 0.05139999836683273,
+  "previous_bookings_not_canceled": 0.04619999974966049
  },
  "perm_top": {
-  "deposit_type": 0.1064,
-  "lead_time": 0.059,
-  "market_segment": 0.0562,
-  "total_of_special_requests": 0.0532,
-  "customer_type": 0.0175,
-  "previous_bookings_not_canceled": 0.0084,
-  "adr": 0.0043,
-  "previous_cancellations": 0.004,
-  "stays_in_week_nights": 0.0017,
-  "meal": 0.0015
+  "deposit_type": 0.1086,
+  "lead_time": 0.0589,
+  "market_segment": 0.056,
+  "total_of_special_requests": 0.0529,
+  "customer_type": 0.0169,
+  "previous_bookings_not_canceled": 0.0085,
+  "previous_cancellations": 0.0041,
+  "adr": 0.0041,
+  "stays_in_week_nights": 0.0019,
+  "distribution_channel": 0.0017
  }
 }

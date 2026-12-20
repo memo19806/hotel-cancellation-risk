@@ -1,23 +1,23 @@
 segment,value,n,cancel_rate,error_rate,missed_%,false_alarm_%
-hotel,City Hotel,27396.0,0.426,0.248,37.561,15.376
-hotel,Resort Hotel,13113.0,0.309,0.24,63.36,6.336
-deposit_type,No Deposit,36356.0,0.319,0.273,59.883,12.047
+hotel,City Hotel,27396.0,0.426,0.248,36.739,15.955
+hotel,Resort Hotel,13113.0,0.309,0.237,60.301,7.34
+deposit_type,No Deposit,36356.0,0.319,0.272,58.001,12.782
 deposit_type,Non Refund,4126.0,0.998,0.002,0.0,87.5
-deposit_type,Refundable,27.0,0.963,0.593,61.538,0.0
-market_segment,Aviation,106.0,0.208,0.208,95.455,1.19
+deposit_type,Refundable,27.0,0.963,0.519,53.846,0.0
+market_segment,Aviation,106.0,0.208,0.236,95.455,4.762
 market_segment,Complementary,206.0,0.146,0.141,96.667,0.0
-market_segment,Corporate,1551.0,0.256,0.137,51.889,0.607
-market_segment,Direct,4583.0,0.156,0.158,93.566,1.448
-market_segment,Groups,5836.0,0.583,0.109,18.471,0.328
+market_segment,Corporate,1551.0,0.256,0.135,52.141,0.173
+market_segment,Direct,4583.0,0.156,0.164,93.147,2.223
+market_segment,Groups,5836.0,0.583,0.109,18.5,0.328
 market_segment,Offline TA/TO,5646.0,0.339,0.135,39.885,0.027
-market_segment,Online TA,22581.0,0.41,0.335,50.124,21.894
+market_segment,Online TA,22581.0,0.41,0.332,47.757,23.049
 customer_type,Contract,660.0,0.117,0.117,100.0,0.0
 customer_type,Group,217.0,0.065,0.074,92.857,1.478
-customer_type,Transient,33650.0,0.434,0.256,40.215,14.364
-customer_type,Transient-Party,5982.0,0.172,0.208,96.019,5.109
-lead_bucket,0-7,5706.0,0.087,0.087,91.984,0.73
-lead_bucket,8-30,6336.0,0.306,0.285,59.33,14.832
-lead_bucket,31-90,9387.0,0.424,0.274,41.487,17.003
-lead_bucket,91-180,10686.0,0.466,0.265,36.885,17.359
-lead_bucket,181-365,7031.0,0.509,0.3,47.99,11.308
-lead_bucket,366+,1363.0,0.546,0.101,18.145,0.323
+customer_type,Transient,33650.0,0.434,0.255,38.702,15.33
+customer_type,Transient-Party,5982.0,0.172,0.207,96.117,5.069
+lead_bucket,0-7,5706.0,0.087,0.087,91.784,0.768
+lead_bucket,8-30,6336.0,0.306,0.286,59.33,15.105
+lead_bucket,31-90,9387.0,0.424,0.275,41.411,17.262
+lead_bucket,91-180,10686.0,0.466,0.264,36.785,17.412
+lead_bucket,181-365,7031.0,0.509,0.292,42.155,15.686
+lead_bucket,366+,1363.0,0.546,0.099,17.876,0.323
